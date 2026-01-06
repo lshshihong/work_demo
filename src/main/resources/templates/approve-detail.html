@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>审批详情</title></head>
+<body>
+<h2>🔍 审批详情</h2>
+<p><strong>申请人:</strong> <span th:text="${vars.studentName}"></span></p>
+<p><strong>请假天数:</strong> <span th:text="${vars.days}"></span> 天</p>
+
+<form th:action="@{/approve/{id}(id=${task.id})}" method="post">
+    <button type="submit" name="approved" value="true">✅ 同意</button>
+    <button type="submit" name="approved" value="false">❌ 拒绝</button>
+</form>
+</body>
+</html>

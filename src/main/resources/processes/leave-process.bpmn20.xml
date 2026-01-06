@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             targetNamespace="http://flowable.org/bpmn20">
+    <process id="leaveProcess" name="Simple Leave Process">
+        <startEvent id="start"/>
+        <sequenceFlow sourceRef="start" targetRef="approveTask"/>
+
+        <userTask id="approveTask" name="Manager Approval"/>
+        <sequenceFlow sourceRef="approveTask" targetRef="end"/>
+
+        <endEvent id="end"/>
+    </process>
+</definitions>
